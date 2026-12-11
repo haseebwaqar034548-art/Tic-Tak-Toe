@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic Tac Toe Ultimate</title>
+<style>
+:root{--bg:#08051b;--panel:#160d35;--line:#a985ff;--pink:#ff25d4;--cyan:#08e9f4;--gold:#ffd43b;--text:#f5eaff;--muted:#b8a8e8;--green:#38ffad}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 110%,#16285b 0,#08051b 58%);color:var(--text);font-family:system-ui,Segoe UI,sans-serif;display:grid;place-items:center;padding:14px}
+.app{width:min(1200px,100%);min-height:680px;border:1px solid #38216e;background:linear-gradient(135deg,rgba(40,14,83,.96),rgba(7,5,27,.98));box-shadow:0 0 35px #00eaff2b,0 0 45px #ff20ce22;display:grid;grid-template-columns:235px minmax(320px,1fr) 235px;gap:18px;padding:24px;position:relative;overflow:hidden}
+.app:before{content:"";position:absolute;inset:auto -5% -120px;height:260px;background:repeating-linear-gradient(165deg,transparent 0 60px,#ff27d422 61px 63px,transparent 64px 120px);pointer-events:none}
+.side,.center{position:relative;z-index:1}.brand{text-align:center;font-size:25px;font-weight:1000;letter-spacing:1px;color:white;text-shadow:0 0 8px var(--pink),0 0 20px var(--pink);margin:6px 0 0}.tag{text-align:center;color:var(--cyan);letter-spacing:5px;font-size:11px;font-weight:900;margin-bottom:12px;text-shadow:0 0 9px var(--cyan)}
+.tools{display:flex;gap:9px;justify-content:center;margin-bottom:10px}.mini{width:42px;height:42px;border:1px solid #69469d;border-radius:12px;background:#100923;color:white;font-size:19px;cursor:pointer}.mini:hover,.btn:hover{filter:brightness(1.25);transform:translateY(-1px)}
+.btn{cursor:pointer;border:1px solid #7552ad;background:#100923;color:var(--text);border-radius:14px;padding:12px 14px;font-weight:800;font-size:15px;transition:.15s;box-shadow:0 0 12px #0005}.stylebtn{width:100%;border:2px solid var(--gold);box-shadow:0 0 12px #ffd43b55;margin-bottom:15px}.score{border:1px solid #563783;border-radius:17px;padding:12px;margin:9px 0;background:#100923b8}.score.active{border:2px solid var(--pink);box-shadow:0 0 14px #ff25d477}.scoreline{display:flex;align-items:center;gap:10px;font-weight:850}.symbol{font-size:38px;font-weight:1000;line-height:1;text-shadow:0 0 12px currentColor}.x{color:var(--pink)}.o{color:var(--cyan)}.points{margin-left:auto;font-size:29px}.draws{text-align:center;color:var(--muted);font-weight:800;margin:6px 0}.turn{text-align:center;color:white;font-size:29px;font-weight:1000;text-shadow:0 0 12px var(--pink);margin:10px 0 12px}.actions{display:flex;gap:8px;justify-content:center}.hint{background:#ffe16b;color:#271044;border:2px solid #fff09a}.undo{background:#8d7136;color:#1a1028;border:2px solid #c5a25a}.center{display:flex;align-items:center;justify-content:center;min-width:0}.boardwrap{width:min(100%,560px);aspect-ratio:1;background:#1b1041;border:2px solid #6445a8;border-radius:32px;padding:18px;box-shadow:0 0 25px #8b58ff33,inset 0 0 30px #0006;display:grid;place-items:center}.board{width:100%;height:100%;display:grid;gap:7px;touch-action:manipulation}.cell{border:0;border-radius:12px;background:#24154b;color:white;display:grid;place-items:center;font-size:clamp(24px,5vw,66px);font-weight:1000;cursor:pointer;text-shadow:0 0 15px currentColor;min-width:0;min-height:0}.cell:empty:hover{background:#352064;box-shadow:inset 0 0 0 1px #9b77ff}.cell.xcell{color:var(--pink)}.cell.ocell{color:var(--cyan)}.cell.win{background:#49316d;animation:pulse .7s infinite alternate}@keyframes pulse{to{filter:brightness(1.7);box-shadow:0 0 20px var(--gold)}}.label{font-size:11px;letter-spacing:1.5px;color:var(--muted);font-weight:900;margin:4px 3px 8px}.modebtn{width:100%;margin-bottom:8px;font-size:19px;padding:12px;border-radius:15px}.modebtn.selected{background:linear-gradient(135deg,#ff35d9,#a629ff);border:2px solid #ffb2fa;box-shadow:0 0 16px #ff25d488}.newtag{float:right;background:#ffe34c;color:#271044;font-size:9px;border-radius:8px;padding:2px 5px}.moremenu{display:none;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 10px}.moremenu.show{display:grid}.moremenu button{font-size:13px;padding:9px}.seg{display:flex;background:#100923;border:1px solid #573985;border-radius:15px;padding:4px;gap:3px}.seg button{flex:1;background:transparent;border:0;color:var(--muted);font-weight:800;padding:9px 4px;border-radius:11px;cursor:pointer}.seg button.selected{background:linear-gradient(135deg,#0be9f3,#00a6df);color:#06112b;box-shadow:0 0 12px #00eaff66}.seg.level button.selected{background:linear-gradient(135deg,#b2ff58,#24e6a0);color:#082b25}.rightgroup{margin-top:16px}.status{font-size:12px;color:var(--muted);text-align:center;margin-top:12px;min-height:18px}.footer{grid-column:1/-1;display:flex;align-items:center;gap:14px;background:#fff;color:#082b4e;margin:4px -24px -24px;padding:13px 18px;z-index:2}.appicon{width:48px;height:48px;border-radius:10px;background:#171044;color:var(--cyan);display:grid;place-items:center;font-size:23px;font-weight:1000;border:2px solid #8d62c8}.footname{font-size:19px;font-weight:900}.by{font-size:13px;color:#687a9a}.likes{margin-left:auto;display:flex;gap:26px;color:#008fff;font-size:23px}.likes button{border:0;background:none;color:inherit;font-size:23px;cursor:pointer}.likes small{display:block;font-size:11px;color:#60718f;text-align:center}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:10;padding:20px}.modal.show{display:grid}.dialog{background:#1b1041;border:1px solid #9a72e9;border-radius:20px;padding:22px;max-width:360px;width:100%;box-shadow:0 0 35px #a64bff66}.dialog h2{margin-top:0}.dialog button{margin:5px}
+@media(max-width:850px){.app{grid-template-columns:1fr;gap:12px;padding:16px}.center{grid-row:1}.boardwrap{width:min(90vw,520px)}.side.left{display:grid;grid-template-columns:1fr 1fr;gap:8px}.brand,.tag,.tools,.stylebtn,.turn,.actions,.draws{grid-column:1/-1}.side.right{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rightgroup{margin:0}.footer{margin:4px -16px -16px}.modearea{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.modearea .label{grid-column:1/-1}.modebtn{font-size:14px;padding:9px}.moremenu{grid-column:1/-1}}
+@media(max-width:480px){body{padding:0}.app{border:0;padding:12px;min-height:100vh}.side.left{grid-template-columns:1fr}.side.right{grid-template-columns:1fr}.boardwrap{padding:10px;border-radius:20px}.footer{padding:10px}.likes{gap:10px}.brand{font-size:22px}}
+</style></head>
+<body>
+<main class="app">
+<section class="side left">
+<div class="brand">TIC TAC TOE</div><div class="tag">ULTIMATE</div>
+<div class="tools">
+<button class="mini" id="stats" title="Statistics">▥</button><button class="mini" id="sound" title="Sound">🔊</button><button class="mini" id="random" title="Random move">🎲</button><button class="mini" id="language" title="Language">🇺🇸</button>
+</div>
+<button class="btn stylebtn" id="style">🎨 &nbsp; Style</button>
+<div class="score active" id="scoreX"><div class="scoreline"><span class="symbol x">×</span><span>You ⇄</span><span class="points" id="winsX">0</span></div></div>
+<div class="draws">Draws&nbsp; <span id="draws">0</span> &nbsp; 🔥 <span id="streak">0</span></div>
+<div class="score" id="scoreO"><div class="scoreline"><span class="symbol o">○</span><span id="opponent">Bot</span><span class="points" id="winsO">0</span></div></div>
+<div class="turn" id="turn">Your turn!</div>
+<div class="actions"><button class="btn hint" id="hint">💡 Hint</button><button class="btn undo" id="undo">↶ Undo</button><button class="btn" id="restart">⟳ New</button></div>
+</section>
+<section class="center"><div class="boardwrap"><div class="board" id="board" aria-label="Game board"></div></div></section>
+<section class="side right">
+<div class="modearea"><div class="label">MODE</div>
+<button class="btn modebtn selected" data-size="3" data-mode="Classic">Classic</button>
+<button class="btn modebtn" data-size="3" data-mode="Infinity">Infinity <span class="newtag">NEW</span></button>
+<button class="btn modebtn" data-size="5" data-mode="5×5">5×5</button>
+<button class="btn modebtn" data-size="6" data-mode="6×6">6×6</button>
+<button class="btn modebtn" id="more">More⌄</button>
+<div class="moremenu" id="moremenu"><button class="btn" data-size="7" data-mode="7×7">7×7</button><button class="btn" data-size="8" data-mode="8×8">8×8</button></div>
+</div>
+<div class="rightgroup"><div class="label">PLAY AGAINST</div><div class="seg" id="players"><button class="selected" data-player="bot">♟ VS Bot</button><button data-player="human">👥 2 Players</button></div></div>
+<div class="rightgroup"><div class="label">LEVEL</div><div class="seg level" id="levels"><button class="selected" data-level="easy">Easy</button><button data-level="medium">Medium</button><button data-level="hard">Hard</button></div></div>
+<div class="status" id="status">Choose a square to begin</div>
+</section>
+<footer class="footer"><div class="appicon">×○<br>×○</div><div><div class="footname">Tic Tac Toe Ultimate</div><div class="by">by Classic Games</div></div><div class="likes"><button id="like">♧<small>13.5K</small></button><button id="dislike">♧<small>4.3K</small></button><button id="flag">⚑<small>Report</small></button></div></footer>
+</main>
+<div class="modal" id="modal"><div class="dialog"><h2 id="modalTitle">Game information</h2><p id="modalText"></p><button class="btn" id="closeModal">Close</button></div></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let size=3,winNeed=3,mode='Classic',playerMode='bot',level='easy',board=[],current='X',over=false,history=[],winsX=0,winsO=0,draws=0,streak=0,soundOn=true,theme=0,round=0;
+const themes=[['#ff25d4','#08e9f4','#a985ff'],['#ff7b22','#ffe04b','#ff9a60'],['#7d5cff','#36f5a5','#b38cff'],['#ff5470','#64caff','#ff9bb0']];
+function applyTheme(){let t=themes[theme%themes.length];document.documentElement.style.setProperty('--pink',t[0]);document.documentElement.style.setProperty('--cyan',t[1]);document.documentElement.style.setProperty('--line',t[2]);}
+function setup(){board=Array(size*size).fill('');current='X';over=false;history=[];winNeed=size===3?3:4;render();update();}
+function render(){let el=$('#board');el.style.gridTemplateColumns=`repeat(${size},1fr)`;el.innerHTML='';board.forEach((v,i)=>{let b=document.createElement('button');b.className='cell'+(v==='X'?' xcell':v==='O'?' ocell':'');b.textContent=v==='X'?'×':v==='O'?'○':'';b.setAttribute('aria-label',`Square ${i+1} ${v||'empty'}`);b.onclick=()=>move(i);el.appendChild(b)});}
+function update(){ $('#winsX').textContent=winsX;$('#winsO').textContent=winsO;$('#draws').textContent=draws;$('#streak').textContent=streak;$('#turn').textContent=over?'Round complete':current==='X'?'Your turn!':playerMode==='bot'?'Bot thinking…':"Player 2's turn";$('#opponent').textContent=playerMode==='bot'?'Bot':'Player 2';$('#scoreX').classList.toggle('active',current==='X'&&!over);$('#scoreO').classList.toggle('active',current==='O'&&!over);$('#status').textContent=over?'Press a mode or start a new round':'Playing '+mode+' • '+(playerMode==='bot'?'vs Bot':'2 Players');}
+function linesFrom(i,p){let r=Math.floor(i/size),c=i%size,dirs=[[1,0],[0,1],[1,1],[1,-1]];for(let [dr,dc] of dirs){let line=[i];for(let sign of [-1,1])for(let k=1;k<winNeed;k++){let rr=r+dr*k*sign,cc=c+dc*k*sign;if(rr<0||rr>=size||cc<0||cc>=size||board[rr*size+cc]!==p)break;line.push(rr*size+cc)}if(line.length>=winNeed)return line;}return null}
+function finish(w,line){over=true;if(w==='X'){winsX++;streak++;$('#turn').textContent='You win! 🎉'}else if(w==='O'){winsO++;streak=0;$('#turn').textContent=playerMode==='bot'?'Bot wins!':'Player 2 wins!'}else{draws++;streak=0;$('#turn').textContent='It’s a draw!'}if(line)line.forEach(i=>$('#board').children[i].classList.add('win'));update();$('#status').textContent=w==='X'?'Fantastic move!':w==='O'?'Better luck next time':'Nobody wins this round';}
+function move(i){if(over||board[i]||(playerMode==='bot'&&current==='O'))return;history.push({board:[...board],current});board[i]=current;playSound();render();let line=linesFrom(i,current);if(line){finish(current,line);return}if(board.every(Boolean)){finish(null);return}current=current==='X'?'O':'X';update();if(playerMode==='bot'&&current==='O')setTimeout(botMove,300);}
+function botMove(){if(over)return;let empties=board.map((v,i)=>v?null:i).filter(v=>v!==null);if(!empties.length)return;let pick;
+if(level==='easy'){pick=empties[Math.floor(Math.random()*empties.length)]}
+else{pick=findTactical('O')??findTactical('X');if(pick==null&&level==='hard'&&size===3)pick=minimaxPick();if(pick==null){let center=empties.filter(i=>{let r=Math.floor(i/size),c=i%size;return Math.abs(r-(size-1)/2)+Math.abs(c-(size-1)/2)<1.5});pick=(center.length?center:empties)[Math.floor(Math.random()*(center.length?center:empties).length)]}}
+history.push({board:[...board],current});board[pick]='O';playSound();render();let line=linesFrom(pick,'O');if(line){finish('O',line);return}if(board.every(Boolean)){finish(null);return}current='X';update();}
+function findTactical(p){for(let i=0;i<board.length;i++)if(!board[i]){board[i]=p;let ok=!!linesFrom(i,p);board[i]='';if(ok)return i}return null}
+function minimaxPick(){let best=-Infinity,choice=null;for(let i=0;i<9;i++)if(!board[i]){board[i]='O';let s=minimax(false,0);board[i]='';if(s>best){best=s;choice=i}}return choice}
+function minimax(isMax,depth){let w=checkWinner();if(w==='O')return 10-depth;if(w==='X')return depth-10;if(board.every(Boolean))return 0;let best=isMax?-Infinity:Infinity;for(let i=0;i<9;i++)if(!board[i]){board[i]=isMax?'O':'X';let v=minimax(!isMax,depth+1);board[i]='';best=isMax?Math.max(best,v):Math.min(best,v)}return best}
+function checkWinner(){for(let i=0;i<board.length;i++)if(board[i]&&linesFrom(i,board[i]))return board[i];return null}
+function undo(){if(!history.length)return;let steps=playerMode==='bot'&&current==='X'?2:1;while(steps--&&history.length){let h=history.pop();board=h.board;current=h.current}over=false;render();update();$('#status').textContent='Last move undone'}
+function hint(){if(over)return;let p=current;let choice=findTactical(p)??findTactical(p==='X'?'O':'X')??board.findIndex(v=>!v);if(choice>=0){let cell=$('#board').children[choice];cell.style.outline='3px solid var(--gold)';setTimeout(()=>cell.style.outline='',1000);$('#status').textContent='Try the glowing square';}}
+function playSound(){if(!soundOn)return;try{let a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=520;g.gain.value=.035;o.start();o.stop(a.currentTime+.08);o.onended=()=>a.close()}catch(e){}}
+
+function newRound(){setup()}
+$$('.modebtn[data-size]').forEach(b=>b.addEventListener('click',()=>{$$('.modebtn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');size=+b.dataset.size;mode=b.dataset.mode;newRound()}));
+$('#more').onclick=()=>$('#moremenu').classList.toggle('show');
+$$('#players button').forEach(b=>b.onclick=()=>{$$('#players button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');playerMode=b.dataset.player;newRound()});
+$$('#levels button').forEach(b=>b.onclick=()=>{$$('#levels button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');level=b.dataset.level;newRound()});
+$('#undo').onclick=undo;$('#restart').onclick=newRound;$('#hint').onclick=hint;$('#sound').onclick=()=>{soundOn=!soundOn;$('#sound').textContent=soundOn?'🔊':'🔇'};
+$('#style').onclick=()=>{theme++;applyTheme();$('#status').textContent='Theme changed'};
+$('#random').onclick=()=>{if(over|| (playerMode==='bot'&&current==='O'))return;let e=board.map((v,i)=>v?null:i).filter(v=>v!==null);if(e.length)move(e[Math.floor(Math.random()*e.length)])};
+function modal(t,m){$('#modalTitle').textContent=t;$('#modalText').textContent=m;$('#modal').classList.add('show')}
+$('#stats').onclick=()=>modal('Your statistics',`You: ${winsX} wins • ${playerMode==='bot'?'Bot':'Player 2'}: ${winsO} wins • Draws: ${draws} • Win streak: ${streak}`);
+$('#language').onclick=()=>modal('Language','This edition is currently in English. More languages can be added in a future update.');
+$('#flag').onclick=()=>modal('Report','Thanks for helping improve Tic Tac Toe Ultimate.');
+$('#like').onclick=()=>modal('Thank you!','Thanks for supporting the game!');$('#dislike').onclick=()=>modal('Feedback','Thanks for your feedback.');
+
+$('#closeModal').onclick=()=>$('#modal').classList.remove('show');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')};
+setup();
+</script></body></html>
